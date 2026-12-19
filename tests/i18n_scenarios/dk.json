@@ -1,0 +1,62 @@
+[
+ {
+  "name": "ld1_on_idle",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await sleep(300);",
+  "settle_ms": 300
+ },
+ {
+  "name": "ld1_on_track_loaded",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await selectTrack((S.tracks[0] || {}).id); await sleep(400); ldUpdate(); ldStatus();",
+  "settle_ms": 400
+ },
+ {
+  "name": "ld1_look_menu",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await sleep(200); ldLookMenu(new MouseEvent('click', { clientX: 100, clientY: 100 })); pre(document.getElementById('menu').textContent + '|' + document.getElementById('btnTheme').title);",
+  "settle_ms": 300
+ },
+ {
+  "name": "ld1_look_menu_from_standard",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldLookMenu(new MouseEvent('click', { clientX: 100, clientY: 100 })); pre(document.getElementById('menu').textContent);",
+  "settle_ms": 200
+ },
+ {
+  "name": "ld1_tools_menu",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await sleep(200); document.getElementById('ldTools').click(); pre(document.getElementById('menu').textContent);",
+  "settle_ms": 300
+ },
+ {
+  "name": "ld1_look_toasts",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); pre(document.getElementById('toast').textContent); ldSet(false); pre(document.getElementById('toast').textContent);",
+  "settle_ms": 300
+ },
+ {
+  "name": "ld1_status_toast_undo",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await sleep(200); toast('Hello'); await sleep(100); ldStatus(); pre(document.getElementById('ldStat').textContent); const t = document.getElementById('toast'); t.innerHTML = 'Removed <button>Undo</button>'; t.style.display = 'block'; await sleep(100); ldStatus(); pre(document.getElementById('ldStat').textContent);",
+  "settle_ms": 400
+ },
+ {
+  "name": "ld1_edit_tags_button",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await selectTrack((S.tracks[0] || {}).id); await sleep(400); ldDock(); pre(document.getElementById('ldEdit') ? document.getElementById('ldEdit').outerHTML : null);",
+  "settle_ms": 300
+ },
+ {
+  "name": "ld1_health_view",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); S.view = { type: 'health' }; S.health = await call('GET', 'health-report'); render(); await sleep(500); ldHealth();",
+  "settle_ms": 500
+ },
+ {
+  "name": "ld1_new_usb_badge",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); S.newCount = 7; ldUpdate(); pre(document.getElementById('btnUsb').dataset.new);",
+  "settle_ms": 200
+ },
+ {
+  "name": "ld1_usb_view_bay",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; S.volumes = [{ name: 'DJ-USB', path: '/Volumes/DJ-USB', free: 5e9, total: 16e9, used: 11e9, has_pioneer: true, removable: true, fs: 'exfat' }]; const oc = window.call; window.call = async (m, p, b) => /^usb-contents/.test(p) ? { has_db: true, has_onelib: true, stick_only: 0, tracks: [ { id: 1, title: 'Song 000', artist: 'Artist 0', key: '8A', bpm: 124, duration: 300, path: '/x/a.mp3', file_ok: true, in_library: 1 } ], playlists: [] } : oc(m, p, b); ldSet(true); S.view = { type: 'usb', vol: '/Volumes/DJ-USB' }; S.usb = { vol: '/Volumes/DJ-USB', tab: 'cdj', pl: null, path: '/', data: null, usage: null, files: null }; render(); await sleep(800); ldUsb();",
+  "settle_ms": 1000
+ },
+ {
+  "name": "ld1_license_plate",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; ldSet(true); await sleep(800); pre(document.getElementById('ldLic').textContent);",
+  "settle_ms": 900
+ }
+]

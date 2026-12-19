@@ -1,0 +1,41 @@
+SpinList itself is licensed under the GNU General Public License, version 3 or later (see LICENSE). It includes the following third-party software. Full license texts are in the LICENSES folder.
+
+- bidict 0.24.1: MPL-2.0
+  https://bidict.readthedocs.io/changelog.html
+- construct 2.10.70: MIT
+  http://construct.readthedocs.org
+- numpy 2.4.6: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+  https://numpy.org
+- packaging 26.3: Apache-2.0 OR BSD-2-Clause
+  https://packaging.pypa.io/
+- pillow 12.3.0: MIT-CMU
+  https://pillow.readthedocs.io/en/stable/releasenotes/index.html
+- psutil 7.2.2: BSD-3-Clause
+  https://github.com/giampaolo/psutil
+- pyrekordbox 0.4.4: MIT License
+  https://github.com/dylanljones/pyrekordbox
+- python-dateutil 2.9.0.post0: Dual License
+  https://github.com/dateutil/dateutil
+- six 1.17.0: MIT
+  https://github.com/benjaminp/six
+- SQLAlchemy 2.1.1: MIT
+  https://www.sqlalchemy.org
+- sqlcipher3-wheels 0.5.7: zlib/libpng
+  https://github.com/laggykiller/sqlcipher3
+- tinytag 2.3.2: MIT License
+  https://github.com/tinytag/tinytag
+
+- Python 3.11 (python-build-standalone): PSF License. https://www.python.org/psf/license/
+- SQLCipher (bundled inside sqlcipher3-wheels): BSD-style license, Copyright (c) Zetetic LLC. https://www.zetetic.net/sqlcipher/license/
+- bidict is licensed under MPL-2.0; it is included unmodified. Source: https://github.com/jab/bidict
+- Beat This! beat-tracking network (full-size model "final0", run through Core ML by the SpinListBeats helper): MIT License. Copyright (c) 2024 Institute of
+  Computational Perception, JKU Linz, Austria (CPJKU, Johannes Kepler University Linz). Francesco Foscarin, Jan Schlüter, Gerhard Widmer,
+  "Beat This! Accurate Beat Tracking Without DBN Postprocessing", ISMIR 2024. Code and published model weights: https://github.com/CPJKU/beat_this
+  (the full MIT text is in LICENSES/beat_this.txt).
+- Signalsmith Stretch (time-stretching in the browser player, cratedeck/ui/vendor/SignalsmithStretch.js): MIT License. Copyright (c) 2022
+  Geraint Luff / Signalsmith Audio Ltd. Full text in cratedeck/ui/vendor/SignalsmithStretch.LICENSE.txt.
+- Audio decoding uses Apple's built-in afconvert / Core Audio (part of macOS; not redistributed).
+
+Trademarks: Pioneer DJ, AlphaTheta, rekordbox, CDJ, XDJ, OPUS-QUAD, OMNIS-DUO, and Engine DJ are trademarks of their respective owners.
+SpinList is an independent product and is not affiliated with, endorsed by, or sponsored by any of them.
+References to those names are for compatibility description only.

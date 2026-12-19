@@ -1,0 +1,6 @@
+pyrekordbox>=0.4.4
+numpy>=1.26
+pillow>=10
+tinytag>=2.1
+sqlcipher3-wheels>=0.5.7
+psutil>=5.9

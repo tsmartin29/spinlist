@@ -1,0 +1,42 @@
+[
+ {
+  "name": "libhead_overview_shown",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; LH.pref = 'shown'; renderLibHead(); await sleep(700); renderLibHead();",
+  "settle_ms": 500
+ },
+ {
+  "name": "libhead_overview_hidden_slim",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; LH.pref = 'hidden'; renderLibHead();",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_health_and_usb",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; S.health = { score: 72, total: 60, items: [ {id:'empty',label:'Empty (0-byte) files',n:3,sev:'high'}, {id:'missing',label:'Missing files',n:2,sev:'high'}, {id:'dupes',label:'Duplicate tracks',n:5,sev:'med'}, {id:'unanalyzed',label:'Not analyzed (no BPM/grid/waveform)',n:20,sev:'high'}, {id:'noenergy',label:'No energy rating',n:7,sev:'low'}, {id:'nokey',label:'No key',n:4,sev:'med'}, {id:'nocues',label:'Tracks in playlists with no cue points',n:9,sev:'low'}, {id:'orphans',label:'Tracks in no playlist',n:30,sev:'info'}, {id:'scattered',label:'Files outside your master library',n:60,sev:'info'} ] }; S.volumes = [{ name: 'DJ-USB', path: '/Volumes/DJ-USB', free: 5e9, total: 16e9, used: 11e9, has_pioneer: true, removable: true, fs: 'exFAT' }]; S.newCount = 12; LH.pref = 'shown'; renderLibHead(); await sleep(200);",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_health_issues_one_usb_all_on",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; S.health = { score: 72, total: 60, items: [ {id:'empty',label:'Empty (0-byte) files',n:3,sev:'high'}, {id:'missing',label:'Missing files',n:2,sev:'high'}, {id:'dupes',label:'Duplicate tracks',n:5,sev:'med'}, {id:'unanalyzed',label:'Not analyzed (no BPM/grid/waveform)',n:20,sev:'high'}, {id:'noenergy',label:'No energy rating',n:7,sev:'low'}, {id:'nokey',label:'No key',n:4,sev:'med'}, {id:'nocues',label:'Tracks in playlists with no cue points',n:9,sev:'low'}, {id:'orphans',label:'Tracks in no playlist',n:30,sev:'info'}, {id:'scattered',label:'Files outside your master library',n:60,sev:'info'} ] }; S.volumes = [{ name: 'DJ-USB', path: '/Volumes/DJ-USB', free: 5e9, total: 16e9, used: 11e9, has_pioneer: true, removable: true, fs: 'exFAT' }]; S.newCount = 0; LH.pref = 'shown'; renderLibHead();",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_usb_not_set_up_and_none",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; S.health = { score: 100, total: 60, items: [] }; S.volumes = [{ name: 'X', path: '/Volumes/X', free: 1e9, total: 2e9, used: 1e9, has_pioneer: false, removable: true }]; LH.pref = 'shown'; renderLibHead(); pre(document.getElementById('lhead').textContent); S.volumes = []; renderLibHead();",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_filter_chip",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; LH.pref = 'shown'; S.q = 'bpm:120-124'; document.getElementById('q').value = S.q; renderLibHead();",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_autocue_confirm_text",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; LH.pref = 'shown'; renderLibHead(); const orig = window.confirm; let msg = null; window.confirm = m => { msg = m; return false; }; const b = document.querySelector('#lhead [data-act=autocue]'); if (b) b.click(); window.confirm = orig; pre(msg);",
+  "settle_ms": 300
+ },
+ {
+  "name": "libhead_collapse_button",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; LH.pref = 'shown'; renderLibHead(); document.querySelector('#lhead [data-act=collapse]')?.click(); pre(document.querySelector('#lhead [data-act=collapse]')?.outerHTML);",
+  "settle_ms": 300
+ }
+]

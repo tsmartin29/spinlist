@@ -1,0 +1,72 @@
+[
+ {
+  "name": "browser_open_all",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'all'; brToggle(true);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_open_suggested_empty",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'sug'; brToggle(true);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_not_in_playlist",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'noplaylist'; BR.q = 'zzzz'; brToggle(true);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_with_playlist_filters",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const p = await openPl(); S.sel = new Set(p.tracks.slice(0, 1)); BR.f = { harm: true, bpm: true, star: true }; BR.hideIn = true; BR.audition = true; BR.src = 'all'; brToggle(true); await sleep(200); BR.sel = new Set(BR.list.slice(0, 2).map(t => t.id)); paintBrowser(); brActionBtn();",
+  "settle_ms": 500
+ },
+ {
+  "name": "browser_playlist_rows_fit_titles",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const p = await openPl(); S.sel = new Set(p.tracks.slice(0, 1)); BR.src = 'all'; brToggle(true); await sleep(200); BR.sel = new Set(BR.list.slice(0, 1).map(t => t.id)); paintBrowser(); brActionBtn();",
+  "settle_ms": 500
+ },
+ {
+  "name": "browser_pinned_match",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const p = await openPl(); BR.pin = p.tracks[1] || p.tracks[0] || S.tracks[0].id; BR.src = 'all'; brToggle(true);",
+  "settle_ms": 400
+ },
+ {
+  "name": "browser_stacked_layout",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.layout = 'stack'; BR.src = 'all'; brToggle(true);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_sorted_by_fit_source_playlist",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const p = await openPl(); BR.src = 'pl:' + p.id; BR.sorted = true; BR.sort = { k: 'fit', d: 1 }; brToggle(true);",
+  "settle_ms": 400
+ },
+ {
+  "name": "browser_context_menu_with_target",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const p = await openPl(); S.sel = new Set(p.tracks.slice(0, 2)); BR.src = 'all'; brToggle(true); await sleep(200); document.querySelector('.brow')?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 200, clientY: 200 }));",
+  "settle_ms": 500
+ },
+ {
+  "name": "browser_context_menu_no_target",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'all'; brToggle(true); await sleep(200); document.querySelector('.brow')?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 200, clientY: 200 }));",
+  "settle_ms": 500
+ },
+ {
+  "name": "browser_add_to_menu_no_target",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'all'; brToggle(true); await sleep(200); BR.sel = new Set(BR.list.slice(0, 2).map(t => t.id)); brAdd([...BR.sel], { clientX: 300, clientY: 150 });",
+  "settle_ms": 400
+ },
+ {
+  "name": "browser_undo_toast",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; brUndoToast('Added 3 to “X”', 1, [1, 2, 3]);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_drag_text",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'all'; brToggle(true); await sleep(200); const rows = document.querySelectorAll('.brow'); const g = document.getElementById('bgrid'); const out = []; g.addEventListener('dragstart', e => out.push(e.dataTransfer.getData('text/plain'))); rows[0]?.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: new DataTransfer() })); BR.sel = new Set(BR.list.slice(0, 3).map(t => t.id)); rows[0]?.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: new DataTransfer() })); pre(out);",
+  "settle_ms": 300
+ },
+ {
+  "name": "browser_toggle_keys_and_toasts",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; BR.src = 'all'; brToggle(true); await sleep(150); document.getElementById('bAud').click(); pre(document.getElementById('toast').textContent); document.getElementById('bAud').click(); pre(document.getElementById('toast').textContent);",
+  "settle_ms": 300
+ }
+]

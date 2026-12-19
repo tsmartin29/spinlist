@@ -1,0 +1,202 @@
+[
+ {
+  "name": "app.main",
+  "js": "",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.empty_library",
+  "js": "S.tracks = []; S.byId = new Map(); S.playlists = []; render();",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.select_track",
+  "js": "await selectTrack(S.tracks[0].id); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.dock_no_cues",
+  "js": "await selectTrack(S.tracks[1].id); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.dock_not_analyzed",
+  "js": "const t = S.tracks.find(t => !t.analyzed); await selectTrack(t.id); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.chips_with_ref",
+  "js": "await selectTrack(S.tracks[0].id); S.filt.harm = true; S.filt.bpm = true; render(); await new Promise(r => setTimeout(r, 300));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.view_recent",
+  "js": "document.querySelector('.nav[data-view*=\"recent\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_unanalyzed",
+  "js": "document.querySelector('.nav[data-view*=\"unanalyzed\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_missing",
+  "js": "document.querySelector('.nav[data-view*=\"missing\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_noenergy",
+  "js": "document.querySelector('.nav[data-view*=\"noenergy\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_dupes",
+  "js": "document.querySelector('.nav[data-view*=\"dupes\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_noplaylist",
+  "js": "S.view = { type: 'noplaylist' }; render(); await new Promise(r => setTimeout(r, 400));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_grid",
+  "js": "document.querySelector('.nav[data-view*=\"grid\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_purchases",
+  "js": "document.querySelector('.nav[data-view*=\"purchases\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_health",
+  "js": "document.querySelector('.nav[data-view*=\"health\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_tag",
+  "js": "document.querySelector('.nav[data-view*=\"tag\"]').click(); await new Promise(r => setTimeout(r, 300));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.view_playlist",
+  "js": "document.querySelector('.nav[data-pl]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.view_smart_playlist",
+  "js": "const smart = S.playlists.find(p => p.smart); document.querySelector('.nav[data-pl=\"' + smart.id + '\"]').click(); await new Promise(r => setTimeout(r, 900));",
+  "settle_ms": 600
+ },
+ {
+  "name": "app.row_menu",
+  "js": "const r = document.querySelector('.row'); r.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 300, clientY: 200 })); await new Promise(r => setTimeout(r, 200));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.row_menu_multi",
+  "js": "S.sel = new Set(S.tracks.slice(0, 3).map(t => t.id)); updateSelBar(); document.querySelector('.row').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 300, clientY: 200 })); await new Promise(r => setTimeout(r, 200));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.sel_bar",
+  "js": "S.sel = new Set(S.tracks.slice(0, 3).map(t => t.id)); updateSelBar();",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.pl_menu",
+  "js": "plMenu({ preventDefault() {}, clientX: 100, clientY: 100 }, S.playlists.find(p => !p.smart && !p.is_folder).id);",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.pl_menu_smart",
+  "js": "plMenu({ preventDefault() {}, clientX: 100, clientY: 100 }, S.playlists.find(p => p.smart).id);",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.new_playlist_prompt",
+  "js": "await newPlaylist();",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.smart_editor_new",
+  "js": "smartEditor();",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.smart_editor_edit",
+  "js": "smartEditor(S.playlists.find(p => p.smart)); await new Promise(r => setTimeout(r, 100));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.smart_editor_preview",
+  "js": "smartEditor(S.playlists.find(p => p.smart)); document.querySelector('#spPrev').click(); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.smart_editor_text_rule",
+  "js": "smartEditor({ id: 0, name: 'x', smart: JSON.stringify({ match: 'any', rules: [{ field: 'key', op: 'compatible', value: '8A' }, { field: 'tag', op: 'has', value: 'a' }, { field: 'analyzed', op: '=', value: 1 }, { field: 'date_added', op: '>', value: '2026' }], sort: 'date_added', desc: true }) });",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.remove_tracks_modal",
+  "js": "await removeTracks([S.tracks[0].id, S.tracks[1].id]); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.remove_tracks_one",
+  "js": "await removeTracks([S.tracks[0].id]); await new Promise(r => setTimeout(r, 500));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.toast_undo",
+  "js": "toastUndo('Deleted 1 track', 'x');",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.open_usb",
+  "js": "await openUsb(); await new Promise(r => setTimeout(r, 800));",
+  "settle_ms": 500
+ },
+ {
+  "name": "app.cdj_menu_modal",
+  "js": "await cdjMenuModal(() => {}); await new Promise(r => setTimeout(r, 300));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.offer_restore",
+  "js": "offerRestore('/Volumes/X', 'The database is missing.', { x: 1 }, () => {});",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.notice_update",
+  "js": "const o = call; call = async (m, p, b) => p === 'update' ? { available: { version: '9.9.9', critical: true, notes: ['Faster export', 'Fixes', 'More', 'Four'] } } : o(m, p, b); noticeDismissed = false; await noticeBar(); call = o;",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.notice_crash",
+  "js": "const o = call; call = async (m, p, b) => p === 'update' ? { enabled: true } : p === 'crashes' ? [{ id: 1 }] : o(m, p, b); noticeDismissed = false; await noticeBar(); call = o;",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.bgjob_running",
+  "js": "const o = call; call = async (m, p, b) => p === 'reanalysis' ? { state: 'running', done: 3, total: 10 } : o(m, p, b); await bgReanalysis(); call = o;",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.bgjob_paused_notice",
+  "js": "const o = call; call = async (m, p, b) => p === 'reanalysis' ? { state: 'paused', done: 2, total: 9, notice: { title: '', text: 'Beat grids improved: 12 tracks have a better grid.', undo: true } } : o(m, p, b); await bgReanalysis(); call = o;",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.run_job_box",
+  "js": "const o = call; let n = 0; call = async (m, p, b) => p.startsWith('jobs/') ? (++n < 2 ? { state: 'running', message: '', total: 2817, done: 1204 } : { state: 'done', message: 'x' }) : o(m, p, b); runJob('x', 'Some title'); await new Promise(r => setTimeout(r, 300));",
+  "settle_ms": 300
+ },
+ {
+  "name": "app.run_job_error",
+  "js": "const o = call; call = async (m, p, b) => p.startsWith('jobs/') ? { state: 'error', message: 'Something went wrong' } : o(m, p, b); await runJob('x', 'Some title');",
+  "settle_ms": 300
+ }
+]

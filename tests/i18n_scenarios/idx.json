@@ -1,0 +1,12 @@
+[
+ {
+  "name": "initial_page",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; await sleep(100);",
+  "settle_ms": 300
+ },
+ {
+  "name": "initial_page_no_selection_dock",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; S.detail = null; renderDock(); await sleep(100);",
+  "settle_ms": 300
+ }
+]

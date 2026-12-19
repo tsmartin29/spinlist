@@ -1,0 +1,6 @@
+{
+  "manifest_url": "https://clubplugins.com/spinlist/update.json",
+  "channel": "stable",
+  "check_hours": 24,
+  "note": "The manifest is signed with the update key that matches update_pub.txt (tools/publish_update.py makes it). A fork that ships its own builds should set its own manifest_url and public key, or remove manifest_url to turn update checks off."
+}

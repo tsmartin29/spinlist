@@ -1,0 +1,22 @@
+[
+ {
+  "name": "reorganize_dialog_stubbed",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const oc = window.call; window.call = async (m, p, b) => /reorganize$/.test(p) ? { before: { flow: 40, good: 3, ok: 4, clash: 2 }, after: { flow: 70, good: 6, ok: 2, clash: 1 }, moved: 5, tried: 1234, order: [], tracks: [ { now: 1, was: 3, title: 'Song 000', artist: 'Artist 0', key: '8A', bpm: 124, energy: 5, next: { verdict: 'good', key: '8A', bpm_gap: 1.2 } }, { now: 2, was: 2, title: 'Song 001', artist: 'Artist 1', key: '9A', bpm: 125, energy: 6, next: { verdict: 'clash', key: '3B', bpm_gap: 8 } }, { now: 3, was: 1, title: 'Song 002', artist: 'Artist 2', key: '9B', bpm: 126, energy: 7, next: null } ] } : oc(m, p, b); const p = PL(); await reorganizeSet(p.id); await sleep(600);",
+  "settle_ms": 800
+ },
+ {
+  "name": "reorganize_dialog_error",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const oc = window.call; window.call = async (m, p, b) => { if (/reorganize$/.test(p)) throw new Error('Something failed'); return oc(m, p, b); }; const p = PL(); await reorganizeSet(p.id); await sleep(500);",
+  "settle_ms": 700
+ },
+ {
+  "name": "reorganize_too_few_tracks_toast",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const small = S.playlists.find(p => !p.is_folder && p.tracks.length < 4) || { id: -1, name: 'x', tracks: [1, 2] }; if (small.id === -1) S.playlists.push({ id: -1, name: 'tiny', tracks: [1, 2], is_folder: false }); await reorganizeSet(small.id); pre(document.getElementById('toast').textContent);",
+  "settle_ms": 300
+ },
+ {
+  "name": "reorganize_apply_toast",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const oc = window.call; window.call = async (m, p, b) => /reorganize$/.test(p) ? { before: { flow: 40, good: 3, ok: 4, clash: 2 }, after: { flow: 70, good: 6, ok: 2, clash: 1 }, moved: 5, tried: 1, order: PL().tracks, tracks: [] } : (m === 'PUT' ? {} : oc(m, p, b)); const p = PL(); await reorganizeSet(p.id); await sleep(500); await rsApply(); await sleep(300); pre(document.getElementById('toast').innerHTML);",
+  "settle_ms": 600
+ }
+]

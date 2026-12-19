@@ -1,0 +1,31 @@
+/* SpinList 1.1.0 export + library safety (export_plus.js). Sleek look: quiet surfaces, hairlines, one accent. */
+.xp-step{margin:14px 0 6px}
+.xp-dim{color:var(--faint);margin-left:6px}
+.xp-vol{position:relative}
+.xp-tick{width:20px;height:20px;border-radius:6px;border:1px solid var(--hair2);display:grid;place-items:center;font-size:12px;color:var(--bg);flex:none;transition:background .12s,border-color .12s}
+.xp-vol.on .xp-tick{background:var(--accent);border-color:var(--accent)}
+.xp-vol.on{border-color:var(--accent)}
+.xp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.xp-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--hair);border-radius:12px;cursor:pointer;transition:border-color .12s,background .12s}
+.xp-opt:hover{background:var(--s2)}
+.xp-opt input{margin-top:2px;flex:none}
+.xp-opt b{font-weight:600;display:block}
+.xp-opt .hint{display:block;margin-top:2px}
+#xpParts .xp-opt{margin-bottom:8px}
+#xpParts.xp-locked .xp-opt{opacity:.6}
+.xp-rhead{font-weight:600;margin:8px 0 2px}
+.xp-stick{padding:12px 0;border-top:1px solid var(--hair)}
+.xp-stick:first-of-type{border-top:0}
+.xp-sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.xp-bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-top:8px}
+.xp-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.xp-stick.ok .xp-bar i{background:var(--good)}
+.xp-stick.bad .xp-bar i{background:var(--bad)}
+.xp-res{padding-left:18px;margin:8px 0 0}
+.xp-acts{display:flex;gap:8px;margin-top:8px}
+.xp-row{display:flex;gap:8px;align-items:center}
+.xp-bk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.xp-art{display:flex;gap:18px;align-items:flex-start}
+.xp-cover{width:160px;height:160px;border-radius:12px;border:1px solid var(--hair);background:var(--s2);display:grid;place-items:center;overflow:hidden;flex:none}
+.xp-cover img{width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.xp-opts{grid-template-columns:1fr}}

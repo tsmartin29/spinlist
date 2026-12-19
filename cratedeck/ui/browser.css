@@ -1,0 +1,55 @@
+/* Song browser pane: a second, independent song list above the main view */
+#bpane{display:flex;flex-direction:column;flex:none;min-height:0;background:var(--s1);border-bottom:1px solid var(--hair)}
+#bpane[hidden],#bsplit[hidden]{display:none}
+.bhead{display:flex;align-items:center;gap:10px;padding:12px 18px 8px;flex-wrap:wrap}
+.bhead b{font-size:14px;font-weight:650;letter-spacing:-.02em}
+.bhead select{max-width:230px;padding:6px 10px;border-radius:999px;background:var(--s2)}
+.bhead input[type=search]{width:210px;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--hair)}
+.bhead .meta{color:var(--faint);font-size:12px}
+.bhead .sp{flex:1}
+#bgrid{flex:1;position:relative;overflow:auto;min-height:0;outline:none}
+.bthead{position:sticky;top:0;z-index:3;display:grid;height:28px;align-items:center;padding:0 10px;background:linear-gradient(var(--s1) 75%,transparent)}
+.bthead .th{padding:0 10px}
+.brow{display:grid;position:absolute;left:10px;right:10px;height:36px;align-items:center;border-radius:9px;cursor:default}
+.brow:hover{background:var(--s2)}
+.brow.sel{background:var(--s3)}
+.brow.playing .title{color:var(--accent)}
+.brow.inpl{opacity:.5}
+.brow:hover .play,.brow.playing .play{opacity:1}
+.brow .badd{padding:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;opacity:.55;background:var(--text);color:#000;border:0}
+.brow:hover .badd,.brow.sel .badd{opacity:1}
+.brow .tick{color:var(--good);font-size:13px;text-align:center}
+#bsplit{flex:none;height:9px;margin:-1px 0 0;cursor:row-resize;position:relative;z-index:5;background:transparent}
+#bsplit:before{content:"";position:absolute;left:50%;top:3px;width:46px;height:3px;margin-left:-23px;border-radius:2px;background:var(--hair2)}
+#bsplit:hover:before,#bsplit.drag:before{background:var(--accent)}
+body.bresizing{cursor:row-resize;user-select:none}
+#btnBrowser.on{background:var(--s3);border-color:var(--hair2)}
+
+/* layout: the main view sits in #mview so the pane can be beside (default) or above it */
+#mview{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+main.bside{flex-direction:row}
+main.bside #bpane{border-bottom:0;border-right:1px solid var(--hair);height:auto;min-width:0}
+main.bside #bsplit{width:9px;height:auto;margin:0 0 0 -1px;cursor:col-resize}
+main.bside #bsplit:before{left:3px;top:50%;width:3px;height:46px;margin:-23px 0 0 0}
+main.bside .bhead input[type=search]{width:150px}
+main.bside .bhead select{max-width:150px}
+body.bresizing.bcol{cursor:col-resize}
+
+/* v2: chips row, fit badge, empty state, drop highlight */
+.bhead{padding-bottom:4px}
+.bchips{display:flex;align-items:center;gap:4px;padding:0 18px 8px;flex-wrap:wrap}
+.bchips .chip:disabled{opacity:.35;cursor:default}
+.bchips .sp{flex:1}
+.bchips #bMatch{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.bchips #bMatch b{font-weight:600;color:var(--text)}
+.fit{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.bempty{padding:36px 28px;color:var(--faint);text-align:center;font-size:13px;line-height:1.5}
+.bempty[hidden]{display:none}
+#grid.dropping{outline:2px dashed var(--accent);outline-offset:-8px;background:rgba(26,163,255,.04)}
+main.bside .bhead select{max-width:140px}
+
+.bhead{flex-wrap:nowrap;gap:8px}
+.bhead select{flex:0 1 150px;min-width:0}
+.bhead input[type=search],main.bside .bhead input[type=search]{flex:1 1 100px;min-width:0;width:auto}
+.bhead .meta{white-space:nowrap}
+.bhead button.ghost{flex:none;padding:5px 9px}

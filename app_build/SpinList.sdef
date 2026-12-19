@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<!-- SpinList's AppleScript dictionary (1.1.0). The commands are handled in app_build/Scripting.swift. -->
+<dictionary title="SpinList Terminology" xmlns:xi="http://www.w3.org/2003/XInclude">
+  <xi:include href="file:///System/Library/ScriptingDefinitions/CocoaStandard.sdef" xpointer="xpointer(/dictionary/suite)"/>
+  <suite name="SpinList Suite" code="SpLs" description="Search, open, analyze and export from scripts and automations.">
+    <command name="search" code="SpLsSrch" description="Search the library, as if typed in the search field. Returns how many tracks match.">
+      <cocoa class="SLSearchCommand"/>
+      <direct-parameter type="text" description="What to search for (empty text clears the search)."/>
+      <result type="integer" description="The number of matching tracks."/>
+    </command>
+    <command name="open track" code="SpLsOpen" description="Select a track and show it in the player. Returns its artist and title.">
+      <cocoa class="SLOpenTrackCommand"/>
+      <direct-parameter type="text" description="A title, an artist and title, or a track id."/>
+      <result type="text" description="Artist - Title of the track that was opened."/>
+    </command>
+    <command name="analyze" code="SpLsAnlz" description="Analyze tracks in the background (BPM, beat grid, key, waveform). Returns how many were queued.">
+      <cocoa class="SLAnalyzeCommand"/>
+      <direct-parameter type="text" optional="yes" description="Tracks whose title or artist contain this text. Leave it out to analyze every track that still needs it."/>
+      <parameter name="again" code="SpLA" type="boolean" optional="yes" description="Analyze matching tracks even if they were analyzed before (default false).">
+        <cocoa key="again"/>
+      </parameter>
+      <result type="integer" description="The number of tracks queued."/>
+    </command>
+    <command name="export playlist" code="SpLsExpt" description="Add a playlist to a USB drive that already holds a CDJ library (only what is new is copied). Returns a short status.">
+      <cocoa class="SLExportPlaylistCommand"/>
+      <direct-parameter type="text" description="The playlist's name."/>
+      <parameter name="to" code="SpLT" type="text" description="The drive's name as shown in Finder (or its /Volumes path).">
+        <cocoa key="drive"/>
+      </parameter>
+      <result type="text" description="What was started."/>
+    </command>
+  </suite>
+</dictionary>

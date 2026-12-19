@@ -1,0 +1,42 @@
+# Build output and tool environments
+build*/
+DerivedData/
+.venv/
+venv/
+__pycache__/
+node_modules/
+*.pyc
+*.app/
+*.dSYM/
+cache/
+/dist/
+
+# Private keys and local settings
+*.key
+*.pem
+*.p12
+.env*
+
+# Audio, video and installers
+*.wav
+*.WAV
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.mp4
+*.mov
+*.dmg
+*.pkg
+*.zip
+*.log
+.DS_Store
+
+# Backups and scratch
+*.bak
+*.bak.*
+*.bak-*
+/work/
+nuitka-crash-report.xml

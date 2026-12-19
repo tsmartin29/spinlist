@@ -1,0 +1,11 @@
+/* Import > From Serato (serato.js) */
+.sr-body { max-width: 560px; }
+.sr-group { border-top: 1px solid var(--hair); }
+.sr-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+.sr-row > span { min-width: 0; overflow-wrap: anywhere; }
+.sr-row > b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sr-row.warn > b { color: var(--warn); }
+.sr-h { margin: 14px 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--dim, inherit); }
+.sr-note { margin: 4px 0; }
+.sr-scroll { max-height: 46vh; overflow-y: auto; }
+.sr-miss .hint { font-size: 11px; }

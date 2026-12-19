@@ -1,0 +1,22 @@
+[
+ {
+  "name": "wave_dock_style_menu",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; await selectTrack((S.tracks[0] || {}).id); await sleep(300); document.getElementById('dWaveStyle').click();",
+  "settle_ms": 400
+ },
+ {
+  "name": "wave_mini_toggle",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; await selectTrack((S.tracks[0] || {}).id); await sleep(300); const a = document.getElementById('dMini').outerHTML; wvToggleMini(); await sleep(100); pre([a, document.getElementById('dMini').outerHTML]);",
+  "settle_ms": 300
+ },
+ {
+  "name": "wave_cycle_style_toast",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; await selectTrack((S.tracks[0] || {}).id); await sleep(300); wvCycleStyle(); pre([document.getElementById('toast').textContent, document.getElementById('dWaveStyle').textContent]);",
+  "settle_ms": 300
+ },
+ {
+  "name": "wave_canvas_texts",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const rec = []; const o = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { rec.push(String(t)); return o.call(this, t, ...a); }; await selectTrack((S.tracks[0] || {}).id); await sleep(400); WV.dirty = true; wvFrame(true); const cv = document.createElement('canvas'); cv.width = 300; cv.height = 60; cdjPreview(cv, ''); const keep = S.detail; S.detail = null; cdjPreview(cv, ''); S.detail = keep; pre(rec);",
+  "settle_ms": 300
+ }
+]

@@ -1,0 +1,90 @@
+/* ---- fixes: play button never hidden by the next column; Browser button lights up when open; stronger headers ---- */
+.brow>.c:first-child,.row>.c:first-child{padding:0 5px;overflow:visible}
+#btnBrowser.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:650;box-shadow:0 4px 16px rgba(26,163,255,.35)}
+.bthead .th{color:var(--dim);font-size:11px;font-weight:700;letter-spacing:.1em}
+.bthead .th.sorted,.thead .th.sorted{color:var(--accent)}
+.thead .th{color:var(--dim);font-weight:700}
+
+/* ---- sidebar section headers: larger, higher contrast, collapsible ---- */
+aside h4{font-size:12.5px;font-weight:750;letter-spacing:.12em;color:var(--text);opacity:.82;padding:7px 8px 7px 6px;margin:18px 4px 4px;border-radius:9px;cursor:pointer;user-select:none;gap:6px;justify-content:flex-start;transition:background .12s,opacity .12s}
+aside h4:first-child{margin-top:4px}
+aside h4:hover{background:var(--s2);opacity:1}
+aside h4:before{content:"▾";font-size:11px;width:12px;text-align:center;color:var(--accent);transition:transform .15s}
+aside h4.collapsed:before{transform:rotate(-90deg)}
+aside h4>button,aside h4>span{margin-left:auto}
+aside h4>span{display:flex;gap:2px;align-items:center}
+aside .sbhid{display:none!important}
+
+/* ---- light theme ---- */
+html[data-theme="light"]{--bg:#e9ecf1;--s1:#ffffff;--s2:#f2f4f8;--s3:#e3e7ee;--hair:rgba(18,26,40,.10);--hair2:rgba(18,26,40,.20);--text:#10141b;--dim:#4f5968;--faint:#7c8696;
+  --accent:#0a7fd8;--good:#2a9a28;--warn:#b26f00;--bad:#d03a3a;--cool:#0a78a8;color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] header{background:linear-gradient(180deg,rgba(10,127,216,.08),transparent 90%)}
+html[data-theme="light"] #app{background:radial-gradient(900px 260px at 18% -80px,rgba(10,127,216,.12),transparent 70%),var(--bg)}
+html[data-theme="light"] main{background:linear-gradient(180deg,#ffffff,var(--s1) 220px)}
+html[data-theme="light"] ::selection{color:#fff}
+html[data-theme="light"] button.primary,html[data-theme="light"] .seg button.on,html[data-theme="light"] .play,html[data-theme="light"] .brow .badd{color:#fff}
+html[data-theme="light"] button.primary:hover{background:#000}
+html[data-theme="light"] button.primary{box-shadow:0 4px 14px rgba(18,26,40,.18)}
+html[data-theme="light"] #btnBrowser.on{color:#fff;box-shadow:0 4px 14px rgba(10,127,216,.35)}
+html[data-theme="light"] .menu,html[data-theme="light"] #job,html[data-theme="light"] #toast{background:rgba(255,255,255,.96);color:var(--text);border-color:var(--hair2);box-shadow:0 14px 40px rgba(18,26,40,.22)}
+html[data-theme="light"] #notice{background:#fff;color:var(--text);box-shadow:0 10px 30px rgba(18,26,40,.2)}
+html[data-theme="light"] .modal{box-shadow:0 30px 80px rgba(18,26,40,.3)}
+html[data-theme="light"] .modal-bg{background:rgba(18,26,40,.35)}
+html[data-theme="light"] .chip.on,html[data-theme="light"] .lchip.on,html[data-theme="light"] .lchip.acc,html[data-theme="light"] #dAutoCue{color:#07456f}
+html[data-theme="light"] .row.sel{background:linear-gradient(90deg,rgba(10,127,216,.14),var(--s3) 60%)}
+html[data-theme="light"] .row:hover:not(.sel){background:var(--s2)}
+html[data-theme="light"] .toolbar h2{background:linear-gradient(90deg,var(--text),#0a6fb8);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .lcard{background:linear-gradient(160deg,#ffffff,var(--s2));box-shadow:0 1px 3px rgba(18,26,40,.08)}
+html[data-theme="light"] .lcard.hero{background:linear-gradient(150deg,rgba(10,127,216,.18),rgba(42,154,40,.06) 70%,var(--s1))}
+html[data-theme="light"] .lring b{background:var(--s1)}
+html[data-theme="light"] .lbar{background:rgba(18,26,40,.10)}
+html[data-theme="light"] .lbars rect{fill:rgba(10,127,216,.4)}
+html[data-theme="light"] .lenergy div:hover{background:rgba(18,26,40,.06)}
+html[data-theme="light"] .lchip{background:var(--s1)}
+html[data-theme="light"] .lissues{color:var(--dim)}
+html[data-theme="light"] .brow:hover{background:var(--s2)}
+html[data-theme="light"] .brow.sel{background:var(--s3)}
+html[data-theme="light"] #bgrid,html[data-theme="light"] #bpane{background:var(--s1)}
+html[data-theme="light"] .bhead input[type=search]{background:var(--s2)}
+html[data-theme="light"] kbd{background:var(--s3)}
+html[data-theme="light"] .fit{box-shadow:0 0 0 3px rgba(18,26,40,.06)}
+html[data-theme="light"] .logo .lg-d{display:none}
+html[data-theme="light"] .logo .lg-l{display:block}
+/* the waveform lanes stay dark in both themes: that is where the colours read best */
+#theme{padding:7px 13px}
+
+/* re-organize my setlist */
+.rs-sum{display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:var(--s2);margin-bottom:10px}
+.rs-big{font-size:26px;font-weight:300;letter-spacing:-.03em;color:var(--dim)}.rs-big b{color:var(--accent);font-weight:700;font-size:34px}.rs-big small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.rs-stats{display:flex;gap:22px;color:var(--dim)}.rs-stats b{font-size:20px;color:var(--text)}.rs-stats b.g{color:var(--good)}.rs-stats b.o{color:var(--warn)}.rs-stats b.r{color:var(--bad)}.rs-stats small{color:var(--faint)}
+.rs-list{max-height:42vh;overflow:auto;border:1px solid var(--hair);border-radius:12px;transition:opacity .15s}
+.rs-row{display:grid;grid-template-columns:30px 40px 1fr 48px 40px 46px 22px;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--hair);font-size:12.5px}
+.rs-row:last-child{border-bottom:0}.rs-n{color:var(--faint);text-align:right}.rs-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-was{font-size:11px;font-weight:650}.rs-was.up{color:var(--good)}.rs-was.down{color:var(--warn)}
+.rs-v{font-weight:800;text-align:center}
+#reorgBtn{background:rgba(26,163,255,.14);border-color:rgba(26,163,255,.45)}
+
+/* drag to USB */
+aside .nav.drop{background:rgba(26,163,255,.20);outline:1.5px dashed var(--accent);outline-offset:-2px;color:var(--text)}
+#grid.usbdrop{outline:2px dashed var(--accent);outline-offset:-8px;background:rgba(26,163,255,.05)}
+#btnUsb.udrop{box-shadow:0 0 0 3px rgba(26,163,255,.55);transform:scale(1.04)}
+aside .nav[draggable="true"]{cursor:grab}
+
+/* sync back from a drive */
+.pb-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:14px 0 6px}
+.pb-list{max-height:34vh;overflow:auto;border:1px solid var(--hair);border-radius:12px}
+.pb-row{display:grid;grid-template-columns:20px 1fr auto auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--hair);font-size:12.5px;cursor:pointer}
+.pb-row:last-child{border-bottom:0}.pb-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}.pb-d{color:var(--warn);font-size:11.5px;white-space:nowrap}
+
+/* beat-grid check */
+.gc-list{border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.gc-row{display:grid;grid-template-columns:22px minmax(160px,2fr) 70px 70px 80px 80px minmax(150px,1.6fr);gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--hair);font-size:12.5px;cursor:pointer}
+.gc-row:last-child{border-bottom:0}.gc-row:hover{background:var(--s2)}.gc-head{cursor:default;color:var(--faint);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--s2)}.gc-head:hover{background:var(--s2)}
+.gc-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gc-row .num.bad{color:var(--bad);font-weight:650}
+.gc-chip{display:inline-block;padding:2px 9px;margin:1px 4px 1px 0;border-radius:999px;background:rgba(248,113,113,.16);color:var(--bad);font-size:11px;font-weight:650}.gc-chip.note{background:var(--s3);color:var(--dim)}
+
+/* Finder drop onto the library */
+#fdOverlay{position:fixed;inset:10px;z-index:9000;pointer-events:none;border:2px dashed var(--accent);border-radius:14px;background:rgba(26,163,255,.08);display:grid;place-items:center}
+#fdOverlay div{background:var(--s2,#18181b);color:var(--text);padding:16px 22px;border-radius:12px;font-weight:600;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#fdOverlay small{display:block;font-weight:400;opacity:.7;margin-top:4px}

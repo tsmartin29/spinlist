@@ -1,0 +1,7 @@
+[
+ {
+  "name": "sidebar_titles_and_collapse",
+  "js": "const sleep = ms => new Promise(r => setTimeout(r, ms)); const PL = () => S.playlists.find(p => !p.is_folder && !p.smart && p.tracks.length) || S.playlists.find(p => !p.is_folder && !p.smart) || S.playlists[0]; const pre = o => { let e = document.getElementById('scn'); if (!e) { e = document.createElement('pre'); e.id = 'scn'; document.body.appendChild(e); } e.textContent += JSON.stringify(o) + '\\n'; }; const openPl = async () => { const p = PL(); S.view = { type: 'pl', id: p.id }; render(); await sleep(150); return p; }; const hs = [...document.querySelectorAll('#side h4')]; pre(hs.map(h => h.title)); hs[0].click(); pre(hs.map(h => h.title)); pre(localStorage.getItem('bp_side_collapsed'));",
+  "settle_ms": 300
+ }
+]
